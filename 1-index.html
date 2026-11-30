@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HRISHAV MEMBERSHIP PRIZE MONEY FOR OCTOBER MONTH</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0b12;color:#f2f2f7}
+header{padding:28px 16px 12px;text-align:center;background:radial-gradient(circle at 50% 0,#3a0a14,#0b0b12 70%)}
+h1{margin:0 0 10px;font-size:22px;letter-spacing:.5px;line-height:1.3}.yt{display:block;margin:0 auto 10px;animation:rise .6s both}.sub{margin-top:8px;font-size:18px;color:#ff4757}
+.live{display:inline-flex;align-items:center;gap:8px;background:#2a0d12;border:1px solid #ff2d3d;border-radius:99px;padding:5px 14px;font-weight:700;color:#ff4757}
+.dot{width:11px;height:11px;border-radius:50%;background:#ff2d3d;animation:blink 1s infinite;box-shadow:0 0 10px #ff2d3d}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.upd{margin-top:8px;font-size:13px;color:#9a9aa8}
+.stats{display:flex;gap:10px;justify-content:center;padding:14px;flex-wrap:wrap}
+.card{min-width:110px;padding:12px 18px;border-radius:14px;background:#15151f;text-align:center;animation:rise .6s both}
+.card b{display:block;font-size:28px}.paid b{color:#2ecc71}.pend b{color:#ffb020}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.bar{height:8px;max-width:520px;margin:0 auto 12px;border-radius:9px;background:#22222e;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2ecc71,#7dffb0);width:0;transition:width 1.2s}
+.tools{max-width:640px;margin:0 auto;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap}
+input{flex:1;min-width:200px;padding:12px;border-radius:12px;border:1px solid #333;background:#15151f;color:#fff;font-size:16px}
+button{padding:10px 14px;border-radius:12px;border:1px solid #333;background:#15151f;color:#ddd;font-size:14px}button.on{background:#ff2d3d;color:#fff;border-color:#ff2d3d}
+ul{list-style:none;max-width:640px;margin:12px auto;padding:0 14px}
+li{cursor:pointer;flex-wrap:wrap;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin-bottom:8px;border-radius:12px;background:#15151f;animation:rise .4s both}
+.nm{font-weight:600}.hd{font-size:12px;color:#8d8d9b}
+.upi{width:100%;margin-top:10px;padding-top:10px;border-top:1px dashed #333;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}.upi code{background:#0b0b12;padding:6px 10px;border-radius:8px;word-break:break-all}.cp{padding:6px 12px;background:#ff2d3d;color:#fff;border-color:#ff2d3d}
+.tag{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px}
+.tag.p{background:#12301f;color:#2ecc71}.tag.w{background:#33260a;color:#ffb020}
+footer{text-align:center;color:#6e6e7c;font-size:12px;padding:20px}
+</style></head><body>
+<header><svg class="yt" viewBox="0 0 68 48" width="64" height="45" aria-label="YouTube"><rect width="68" height="48" rx="12" fill="#ff0000"/><path d="M27 14l20 10-20 10z" fill="#fff"/></svg><h1>HRISHAV MEMBERSHIP PRIZE MONEY FOR OCTOBER MONTH<div class="sub">HRISHAV KE DIWANE</div></h1>
+<div class="live"><span class="dot"></span>LIVE</div><div class="upd" id="upd"></div></header>
+<div class="stats"><div class="card paid"><b id="cp">0</b>Paid</div><div class="card pend"><b id="cw">0</b>Pending</div><div class="card"><b id="ct">0</b>Total</div></div>
+<div class="bar"><i id="bar"></i></div>
+<div class="tools"><input id="q" placeholder="Search your name or @handle"><button class="on" data-f="all">All</button><button data-f="paid">Paid</button><button data-f="pend">Pending</button></div>
+<ul id="list"></ul>
+<footer>Tap a name to see UPI ID. Updated by the channel owner.</footer>
+<script>
+let rows=[],f="all";const open=new Set();
+function upiBox(r){return r.upi.length?r.upi.map(u=>`<div class="upi">UPI: <code>${esc(u)}</code><button class="cp" data-c="${esc(u)}">Copy</button></div>`).join(""):`<div class="upi">UPI ID not available</div>`}
+const $=id=>document.getElementById(id);
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){const q=$("q").value.toLowerCase().trim();
+ const p=rows.filter(r=>r.paid).length;$("cp").textContent=p;$("cw").textContent=rows.length-p;$("ct").textContent=rows.length;
+ $("bar").style.width=(rows.length?p/rows.length*100:0)+"%";
+ const v=rows.filter(r=>(f=="all"||(f=="paid")==r.paid)&&(!q||(r.name+" "+r.handle).toLowerCase().includes(q)));
+ $("list").innerHTML=v.slice(0,400).map((r,i)=>`<li data-i="${r.n}" style="animation-delay:${Math.min(i,20)*25}ms"><div><div class="nm">${esc(r.name)}</div><div class="hd">${esc(r.handle)}${r.date?" · "+esc(r.date):""}</div></div><span class="tag ${r.paid?"p":"w"}">${r.paid?"PAID":"PENDING"}</span>${open.has(r.n)?upiBox(r):""}</li>`).join("")||"<li>No match</li>";}
+async function load(){try{const r=await fetch("data.json?t="+Date.now());rows=await r.json();
+ const lm=r.headers.get("last-modified");$("upd").textContent="Last updated: "+(lm?new Date(lm).toLocaleString():new Date().toLocaleString());render()}catch(e){$("upd").textContent="Loading failed"}}
+$("q").oninput=render;document.querySelectorAll("button").forEach(b=>b.onclick=()=>{document.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");f=b.dataset.f;render()});
+$("list").onclick=e=>{const b=e.target.closest(".cp");if(b){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.c);b.textContent="Copied";return}const li=e.target.closest("li[data-i]");if(!li)return;const n=+li.dataset.i;open.has(n)?open.delete(n):open.add(n);render()};
+load();setInterval(load,60000);
+</script></body></html>
